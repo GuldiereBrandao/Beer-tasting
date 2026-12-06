@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
+
+<title>Beer Tasting</title>
+
+<style>
+
+body{
+font-family:sans-serif;
+max-width:600px;
+margin:auto;
+padding:20px;
+}
+
+input,textarea,select{
+width:100%;
+padding:12px;
+margin:8px 0;
+}
+
+button{
+width:100%;
+padding:14px;
+background:#f59e0b;
+border:none;
+border-radius:8px;
+font-size:18px;
+}
+
+.rating-grid{
+display:grid;
+grid-template-columns:
+repeat(9,1fr);
+gap:5px;
+margin:15px 0;
+}
+
+.rating-btn{
+padding:12px;
+border:1px solid #ddd;
+cursor:pointer;
+text-align:center;
+}
+
+.selected{
+background:#f59e0b;
+color:white;
+}
+
+</style>
+
+</head>
+<body>
+
+<h1>🍺 Beer Tasting</h1>
+
+<label>Your Name</label>
+
+<input
+id="user"
+placeholder="John">
+
+<label>Beer</label>
+
+<select id="beer">
+<option>Beer A</option>
+<option>Beer B</option>
+<option>Beer C</option>
+<option>Beer D</option>
+<option>Beer E</option>
+</select>
+
+<h3>Hedonic Rating</h3>
+
+<div class="rating-grid"
+id="ratings">
+</div>
+
+<p id="ratingLabel"></p>
+
+<textarea
+id="comment"
+placeholder="Comments">
+</textarea>
+
+<button onclick="submitRating()">
+Submit Rating
+</button>
+
+<hr>
+
+<h2>🏆 Leaderboard</h2>
+
+<div id="leaderboard">
+Loading...
+</div>
+
+<script>
+
+const SCRIPT_URL =
+"PASTE_YOUR_APPS_SCRIPT_URL_HERE";
+
+let selectedRating = 0;
+
+const labels = {
+1:"Dislike extremely",
+2:"Dislike very much",
+3:"Dislike moderately",
+4:"Dislike slightly",
+5:"Neutral",
+6:"Like slightly",
+7:"Like moderately",
+8:"Like very much",
+9:"Like extremely"
+};
+
+const container =
+document.getElementById("ratings");
+
+for(let i=1;i<=9;i++){
+
+const btn =
+document.createElement("div");
+
+btn.className =
+"rating-btn";
+
+btn.textContent = i;
+
+btn.onclick = ()=>{
+
+selectedRating = i;
+
+document
+.querySelectorAll(
+".rating-btn")
+.forEach(x=>
+x.classList
+.remove("selected"));
+
+btn.classList
+.add("selected");
+
+document
+.getElementById(
+"ratingLabel")
+.innerText =
+labels[i];
+};
+
+container.appendChild(btn);
+}
+
+async function submitRating(){
+
+if(!selectedRating){
+
+alert(
+"Select a rating");
+
+return;
+}
+
+const payload = {
+
+user:
+document
+.getElementById("user")
+.value,
+
+beer:
+document
+.getElementById("beer")
+.value,
+
+rating:
+selectedRating,
+
+comment:
+document
+.getElementById("comment")
+.value
+};
+
+await fetch(
+SCRIPT_URL,
+{
+method:"POST",
+body:
+JSON.stringify(
+payload)
+});
+
+alert(
+"Rating submitted!");
+
+loadLeaderboard();
+}
+
+async function loadLeaderboard(){
+
+const res =
+await fetch(
+SCRIPT_URL);
+
+const data =
+await res.json();
+
+let html = "";
+
+data.forEach((b,i)=>{
+
+html += `
+<p>
+${i+1}.
+<b>${b.beer}</b>
+(${b.avg.toFixed(2)})
+</p>
+`;
+});
+
+document
+.getElementById(
+"leaderboard")
+.innerHTML =
+html;
+}
+
+loadLeaderboard();
+
+</script>
+
+</body>
+</html>
