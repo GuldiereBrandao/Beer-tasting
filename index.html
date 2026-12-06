@@ -440,6 +440,67 @@ document.getElementById(
 "comments").value
 
 };
+async function loadLeaderboard(){
+
+    try{
+
+        const res =
+            await fetch(SCRIPT_URL);
+
+        const data =
+            await res.json();
+
+        renderOverallLeaderboard(data);
+        renderUserTopFive(data);
+        renderAnalytics(data);
+        renderPolarizing(data);
+        renderBuyAgain(data);
+
+    }catch(err){
+
+        console.error(err);
+
+        document.getElementById(
+            "leaderboard"
+        ).innerHTML =
+            "Leaderboard unavailable.";
+
+    }
+
+};
+
+function isValidScore(value){
+
+    return (
+        value !== null &&
+        value !== undefined &&
+        value !== "" &&
+        Number(value) > 0
+    );
+
+}
+
+function stdDev(values){
+
+    const avg =
+        values.reduce(
+            (a,b)=>a+b,
+            0
+        ) / values.length;
+
+    const variance =
+        values.reduce(
+            (sum,v)=>
+            sum +
+            Math.pow(v-avg,2),
+            0
+        ) / values.length;
+
+    return Math.sqrt(
+        variance
+    );
+
+};
 
 await fetch(SCRIPT_URL, {
   method: "POST",
@@ -496,8 +557,371 @@ width:${width}%">
 
 </div>
 `;
+<div class="card">
 
+<h2>👤 User Favorites</h2>
+
+<select id="userLeaderboard"></select>
+
+<div id="userTopFive">
+Loading...
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h2>📊 Statistics</h2>
+
+<div id="analytics">
+Loading...
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h2>🔥 Most Polarizing Beers</h2>
+
+<div id="polarizing">
+Loading...
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h2>🍻 Buy Again Ranking</h2>
+
+<div id="buyAgainLeaderboard">
+Loading...
+</div>
+
+</div>
+             
 });
+
+function renderOverallLeaderboard(data){
+
+    const beers = {};
+
+    data.forEach(row=>{
+
+        if(
+            !isValidScore(
+                row.OverallRating
+            )
+        ) return;
+
+        beers[row.beer] ??= [];
+
+        beers[row.beer].push(
+            Number(
+                row.OverallRating
+            )
+        );
+
+    });
+
+    const ranking =
+        Object.entries(beers)
+        .map(([beer,scores])=>({
+
+            beer,
+
+            avg:
+                scores.reduce(
+                    (a,b)=>a+b,0
+                ) /
+                scores.length,
+
+            count:
+                scores.length
+
+        }))
+        .sort(
+            (a,b)=>b.avg-a.avg
+        );
+
+    let html = "";
+
+    ranking.forEach((beer,index)=>{
+
+        const medal =
+            index===0 ? "🥇" :
+            index===1 ? "🥈" :
+            index===2 ? "🥉" :
+            "🍺";
+
+        const width =
+            beer.avg / 9 * 100;
+
+        html += `
+        <div class="leaderboard-item">
+
+            <div>
+            ${medal}
+            <b>${beer.beer}</b>
+            (${beer.avg.toFixed(2)})
+            • ${beer.count} ratings
+            </div>
+
+            <div class="bar">
+                <div class="fill"
+                style="width:${width}%">
+                </div>
+            </div>
+
+        </div>
+        `;
+    });
+
+    document.getElementById(
+        "leaderboard"
+    ).innerHTML = html;
+
+};
+function renderUserTopFive(data){
+
+    const users =
+        [...new Set(
+            data.map(
+                d => d.user
+            )
+        )]
+        .sort();
+
+    const select =
+        document.getElementById(
+            "userLeaderboard"
+        );
+
+    if(
+        select.options.length === 0
+    ){
+
+        select.innerHTML =
+            users
+            .map(u =>
+                `<option>${u}</option>`
+            )
+            .join("");
+
+    }
+
+    const update = ()=>{
+
+        const selected =
+            select.value;
+
+        const top =
+            data
+            .filter(
+                d =>
+                d.user===selected
+            )
+            .filter(
+                d =>
+                isValidScore(
+                    d.OverallRating
+                )
+            )
+            .sort(
+                (a,b)=>
+                b.OverallRating -
+                a.OverallRating
+            )
+            .slice(0,5);
+
+        let html = "<ol>";
+
+        top.forEach(b=>{
+
+            html += `
+            <li>
+            <b>${b.beer}</b>
+            (${Number(
+                b.OverallRating
+            ).toFixed(2)})
+            </li>
+            `;
+        });
+
+        html += "</ol>";
+
+        document.getElementById(
+            "userTopFive"
+        ).innerHTML =
+            html;
+
+    };
+
+    update();
+
+    select.onchange = update;
+
+};
+function renderAnalytics(data){
+
+    const valid =
+        data.filter(
+            d =>
+            isValidScore(
+                d.OverallRating
+            )
+        );
+
+    const avg =
+        valid.reduce(
+            (sum,d)=>
+            sum +
+            Number(
+                d.OverallRating
+            ),
+            0
+        ) / valid.length;
+
+    document.getElementById(
+        "analytics"
+    ).innerHTML =
+    `
+    <p>
+    🍺 Ratings Submitted:
+    <b>${valid.length}</b>
+    </p>
+
+    <p>
+    ⭐ Overall Average:
+    <b>${avg.toFixed(2)}</b>
+    </p>
+
+    <p>
+    👥 Participants:
+    <b>${
+        [...new Set(
+            valid.map(
+                d=>d.user
+            )
+        )].length
+    }</b>
+    </p>
+    `;
+
+};
+function renderPolarizing(data){
+
+    const beers = {};
+
+    data.forEach(row=>{
+
+        if(
+            !isValidScore(
+                row.OverallRating
+            )
+        ) return;
+
+        beers[row.beer] ??= [];
+
+        beers[row.beer].push(
+            Number(
+                row.OverallRating
+            )
+        );
+
+    });
+
+    const ranking =
+        Object.entries(beers)
+        .filter(
+            ([,scores]) =>
+            scores.length > 1
+        )
+        .map(([beer,scores])=>({
+
+            beer,
+
+            std:
+                stdDev(scores)
+
+        }))
+        .sort(
+            (a,b)=>
+            b.std-a.std
+        )
+        .slice(0,5);
+
+    document.getElementById(
+        "polarizing"
+    ).innerHTML =
+    "<ol>" +
+    ranking.map(b=>
+        `<li>
+            <b>${b.beer}</b>
+            (σ=${b.std.toFixed(2)})
+        </li>`
+    ).join("") +
+    "</ol>";
+
+};
+function renderBuyAgain(data){
+
+    const beers = {};
+
+    data.forEach(row=>{
+
+        beers[row.beer] ??= {
+            yes:0,
+            total:0
+        };
+
+        beers[row.beer].total++;
+
+        if(
+            row.WouldBuyAgain === true ||
+            row.WouldBuyAgain === "TRUE"
+        ){
+
+            beers[row.beer].yes++;
+
+        }
+
+    });
+
+    const ranking =
+        Object.entries(beers)
+        .map(([beer,v])=>({
+
+            beer,
+
+            score:
+            (
+                v.yes /
+                v.total
+            ) * 100
+
+        }))
+        .sort(
+            (a,b)=>
+            b.score-a.score
+        );
+
+    document.getElementById(
+        "buyAgainLeaderboard"
+    ).innerHTML =
+    "<ol>" +
+    ranking.map(b =>
+        `<li>
+            <b>${b.beer}</b>
+            (${b.score.toFixed(0)}%)
+        </li>`
+    ).join("") +
+    "</ol>";
+
+};
+
 
 document.getElementById(
 "leaderboard").innerHTML =
