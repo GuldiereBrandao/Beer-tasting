@@ -3,238 +3,713 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>🍺 Beer Tasting Championship</title>
+
 <style>
-:root{--gold:#f59e0b;--gold-dark:#d97706;--card:#1f2937;--bg:#111827;--text:#f9fafb;--muted:#9ca3af}
-*{box-sizing:border-box}
-body{margin:0;padding:20px;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
-.container{max-width:800px;margin:auto}
-.hero{text-align:center;margin-bottom:30px}
-.hero h1{margin-bottom:5px}.hero p{color:var(--muted)}
-.card{background:var(--card);border-radius:16px;padding:18px;margin-bottom:20px;box-shadow:0 4px 20px rgba(0,0,0,.3)}
-.highlight{border:2px solid var(--gold)}
-label{display:block;margin-bottom:8px;font-weight:600}
-input,select,textarea{width:100%;padding:12px;border-radius:10px;border:none;margin-bottom:15px;font-size:16px}
-textarea{min-height:100px}
-.category-title{font-size:18px;font-weight:700;margin-bottom:10px}
-.score-row{display:flex;justify-content:space-between;margin-bottom:10px}
-.score-value{font-size:22px;font-weight:bold;color:var(--gold)}
-.slider{width:100%;margin-top:8px}
-.range-label{font-size:18px;text-align:center;margin-top:10px;font-weight:600}
-.range-description{text-align:center;color:var(--gold);margin-top:5px;min-height:24px}
-.leaderboard-item{margin-bottom:15px}.bar{height:14px;border-radius:10px;background:#374151;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,var(--gold-dark),var(--gold))}
-.submit-btn{position:sticky;bottom:15px;width:100%;padding:18px;border:none;background:var(--gold);color:white;font-size:20px;font-weight:bold;border-radius:12px;cursor:pointer}.submit-btn:hover{background:var(--gold-dark)}
-.checkbox-container{display:flex;align-items:center;gap:10px}.checkbox-container input{width:auto;margin:0}.checkbox-container label{margin:0}
-footer{text-align:center;color:var(--muted);margin-top:30px}
+
+:root{
+    --gold:#f59e0b;
+    --gold-dark:#d97706;
+    --card:#1f2937;
+    --bg:#111827;
+    --text:#f9fafb;
+    --muted:#9ca3af;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    padding:20px;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+}
+
+.hero{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.hero h1{
+    margin-bottom:5px;
+}
+
+.hero p{
+    color:var(--muted);
+}
+
+.card{
+    background:var(--card);
+    border-radius:16px;
+    padding:18px;
+    margin-bottom:20px;
+    box-shadow:0 4px 20px rgba(0,0,0,.3);
+}
+
+.highlight{
+    border:2px solid var(--gold);
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:none;
+    margin-bottom:15px;
+    font-size:16px;
+}
+
+textarea{
+    min-height:100px;
+}
+
+.category-title{
+    font-size:18px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.score-row{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+}
+
+.score-value{
+    font-size:22px;
+    font-weight:bold;
+    color:var(--gold);
+}
+
+.legend{
+    color:var(--muted);
+    font-size:14px;
+}
+
+.slider{
+    width:100%;
+    margin-top:8px;
+}
+
+.range-label{
+    font-size:18px;
+    text-align:center;
+    margin-top:10px;
+    font-weight:600;
+}
+
+.range-description{
+    text-align:center;
+    color:var(--gold);
+    margin-top:5px;
+    min-height:24px;
+}
+
+.leaderboard-item{
+    margin-bottom:15px;
+}
+
+.bar{
+    height:14px;
+    border-radius:10px;
+    background:#374151;
+    overflow:hidden;
+}
+
+.fill{
+    height:100%;
+    background:linear-gradient(
+        90deg,
+        var(--gold-dark),
+        var(--gold)
+    );
+}
+
+.user-table-wrap{
+    width:100%;
+    overflow-x:auto;
+}
+
+.user-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:12px;
+}
+
+.user-table th,
+.user-table td{
+    padding:10px;
+    border-bottom:1px solid #374151;
+    text-align:left;
+}
+
+.user-table th{
+    color:var(--muted);
+    font-size:14px;
+}
+
+.user-table tbody tr:last-child td{
+    border-bottom:none;
+}
+
+.user-table td:nth-child(1),
+.user-table td:nth-child(3),
+.user-table td:nth-child(4){
+    text-align:center;
+}
+
+.user-table td:nth-child(3){
+    color:var(--gold);
+    font-weight:bold;
+}
+
+.submit-btn{
+    position:sticky;
+    bottom:15px;
+    width:100%;
+    padding:18px;
+    border:none;
+    background:var(--gold);
+    color:white;
+    font-size:20px;
+    font-weight:bold;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+.submit-btn:hover{
+    background:var(--gold-dark);
+}
+
+.checkbox-container{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.checkbox-container input{
+    width:auto;
+    margin:0;
+}
+
+footer{
+    text-align:center;
+    color:var(--muted);
+    margin-top:30px;
+}
+
+.table-rating{
+    color:var(--gold);
+    font-size:13px;
+    font-weight:bold;
+}
+
+.user-table td:first-child,
+.user-table th:first-child{
+    min-width:120px;
+}
+
+.user-table th,
+.user-table td{
+    text-align:center;
+}
+
+.user-table th:first-child,
+.user-table td:first-child{
+    text-align:left;
+}
+
 </style>
 </head>
 <body>
+
 <div class="container">
-  <div class="hero"><h1>🍺 Beer Tasting Championship</h1><p>Help crown tonight's winner</p></div>
 
-  <div class="card">
-    <label for="user">Your Name</label>
-    <input id="user" placeholder="Add your name">
-    <label for="beer">Beer</label>
-    <select id="beer">
-      <option>Grøn</option><option>1664</option><option>Ufiltreret Perlen Bacher</option><option>Snaps Lyng</option>
-      <option>Fynsk Forår</option><option>Thy Hvede</option><option>Snaps Valnød</option><option>Playa de Brooklin</option>
-      <option>Radler</option><option>Abbaye de Vaucair</option><option>Imperiale</option><option>Jule hvidtøl</option>
-      <option>Double Ambree</option><option>Session API</option><option>Snaps 3</option><option>Pulp Art</option>
-      <option>TO ØL</option><option>Jaggermejster</option><option>Caipirinha</option><option>Limfjord Porter</option>
-    </select>
-  </div>
+<div class="hero">
+    <h1>🍺 Beer Tasting Championship</h1>
+    <p>Help crown tonight's winner</p>
+</div>
 
-  <div id="ratingCards"></div>
+<div class="card">
 
-  <div class="card">
-    <label for="comments">Extra Comments</label>
-    <textarea id="comments" placeholder="Any thoughts, surprises, or tasting notes?"></textarea>
-    <div class="checkbox-container">
-      <input type="checkbox" id="buyAgain">
-      <label for="buyAgain">🍻 I would buy this beer again</label>
-    </div>
-  </div>
+<label>Your Name</label>
+<input id="user" placeholder="Add your name">
 
-  <button class="submit-btn" type="button" onclick="submitRating()">🍺 Submit Beer Rating</button>
+<label>Beer</label>
+<select id="beer">
+    <option>Grøn</option>
+    <option>1664</option>
+    <option>Ufiltreret Perlen Bacher</option>
+    <option>Snaps Lyng</option>
+    <option>Fynsk Forår</option>
+    <option>Thy Hvede</option>
+    <option>Snaps Valnød</option>
+    <option>Playa de Brooklin</option>
+    <option>Radler</option>
+    <option>Abbaye de Vaucair</option>
+    <option>Imperiale</option>
+    <option>Jule hvidtøl</option>
+    <option>Double Ambree</option>
+    <option>Session API</option>
+    <option>Snaps 3</option>
+    <option>Pulp Art</option>
+    <option>TO ØL</option>
+    <option>Jaggermejster</option>
+    <option>Caipirinha</option>
+    <option>Limfjord Porter</option>
+</select>
 
-  <div class="card"><h2>🏆 Live Leaderboard</h2><div id="leaderboard">Loading leaderboard...</div></div>
-  <div class="card"><h2>👤 User Favorites</h2><select id="userLeaderboard"></select><div id="userTopFive">Loading...</div></div>
-  <div class="card"><h2>📊 Statistics</h2><div id="analytics">Loading...</div></div>
-  <div class="card"><h2>🔥 Most Polarizing Beers</h2><div id="polarizing">Loading...</div></div>
-  <div class="card"><h2>🍻 Buy Again Ranking</h2><div id="buyAgainLeaderboard">Loading...</div></div>
+</div>
 
-  <footer>Cheers! 🍻</footer>
+<div id="ratingCards"></div>
+
+<div class="card">
+
+<label>Extra Comments</label>
+<textarea id="comments"
+placeholder="Any thoughts, surprises, or tasting notes?"></textarea>
+
+<div class="checkbox-container">
+<input type="checkbox" id="buyAgain">
+<label for="buyAgain">
+🍻 I would buy this beer again
+</label>
+</div>
+
+</div>
+
+<button class="submit-btn" onclick="submitRating()">
+🍺 Submit Beer Rating
+</button>
+
+<div class="card">
+
+<h2>🏆 Live Leaderboard</h2>
+
+<div id="leaderboard">
+Loading leaderboard...
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>👤 User Top 5 Beers</h2>
+
+<div id="userTopFive">
+Loading...
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>📊 Statistics</h2>
+
+<div id="analytics">
+Loading...
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>🔥 Most Polarizing Beers</h2>
+
+<div id="polarizing">
+Loading...
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>🍻 Buy Again Ranking</h2>
+
+<div id="buyAgainLeaderboard">
+Loading...
+</div>
+
+</div>
+
+<footer>
+Cheers! 🍻
+</footer>
+
 </div>
 
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxVIy0sZIVMmXCVgAU4O3S5fOjNkSxbkRiI5F5lZ_7su8TEHTA5UB-yKuUOPCjTus_RLw/exec";
 
 const labels = {
-  1:["🤮","Dislike extremely"],2:["😖","Dislike very much"],3:["🙁","Dislike moderately"],
-  4:["😕","Dislike slightly"],5:["😐","Neutral"],6:["🙂","Like slightly"],
-  7:["😊","Like moderately"],8:["😋","Like very much"],9:["😍","Like extremely"]
+    1:["🤮","Dislike extremely"], 2:["😖","Dislike very much"],
+    3:["🙁","Dislike moderately"], 4:["😕","Dislike slightly"],
+    5:["😐","Neutral"], 6:["🙂","Like slightly"],
+    7:["😊","Like moderately"], 8:["😋","Like very much"],
+    9:["😍","Like extremely"]
 };
 
 const categories = [
-  {id:"BeerTaste",title:"🍺 Taste"},{id:"LookOfBeer",title:"👀 Beer Appearance"},
-  {id:"LookOfBottle",title:"🏷️ Bottle Design"},{id:"Smell",title:"👃 Aroma"},
-  {id:"AfterTaste",title:"✨ Aftertaste"},{id:"Bitterness",title:"🌿 Bitterness"},
-  {id:"OverallRating",title:"🏆 Overall Impression",highlight:true}
+    {id:"BeerTaste", title:"🍺 Taste"},
+    {id:"LookOfBeer", title:"👀 Beer Appearance"},
+    {id:"LookOfBottle", title:"🏷️ Bottle Design"},
+    {id:"Smell", title:"👃 Aroma"},
+    {id:"AfterTaste", title:"✨ Aftertaste"},
+    {id:"Bitterness", title:"🌿 Bitterness"},
+    {id:"OverallRating", title:"🏆 Overall Impression", highlight:true}
 ];
 
-const scores = {};
-const container = document.getElementById("ratingCards");
+const scores = Object.fromEntries(categories.map(category => [category.id, 5]));
 
-categories.forEach(cat => {
-  scores[cat.id] = 5;
-  const card = document.createElement("div");
-  card.className = cat.highlight ? "card highlight" : "card";
-  card.innerHTML = `
-    <div class="category-title">${cat.title}</div>
-    <div class="score-row"><div>Score</div><div class="score-value" id="${cat.id}Value">5</div></div>
-    <input class="slider" type="range" min="1" max="9" step="1" value="5" id="${cat.id}Slider">
-    <div class="range-label" id="${cat.id}Emoji">😐</div>
-    <div class="range-description" id="${cat.id}Label">Neutral</div>`;
-  container.appendChild(card);
-
-  document.getElementById(cat.id + "Slider").addEventListener("input", e => {
-    const value = parseInt(e.target.value, 10);
-    scores[cat.id] = value;
-    document.getElementById(cat.id + "Value").innerText = value;
-    document.getElementById(cat.id + "Emoji").innerText = labels[value][0];
-    document.getElementById(cat.id + "Label").innerText = labels[value][1];
-  });
-});
-
-function isValidScore(value) {
-  return value !== null && value !== undefined && value !== "" && Number(value) > 0;
+function escapeHtml(value){
+    const element = document.createElement("div");
+    element.textContent = value == null ? "" : String(value);
+    return element.innerHTML;
 }
 
-function stdDev(values) {
-  const avg = values.reduce((a,b) => a + b, 0) / values.length;
-  const variance = values.reduce((sum,v) => sum + Math.pow(v - avg, 2), 0) / values.length;
-  return Math.sqrt(variance);
+function getRows(data){
+    if(Array.isArray(data)) return data;
+    if(data && Array.isArray(data.rows)) return data.rows;
+    if(data && Array.isArray(data.data)) return data.data;
+    return [];
 }
 
-async function submitRating() {
-  const name = document.getElementById("user").value.trim();
-  if (!name) {
-    alert("Please enter your name before submitting.");
-    document.getElementById("user").focus();
-    return;
-  }
+function getField(row, names){
+    if(!row || typeof row !== "object") return undefined;
 
-  const payload = {
-    user:name,
-    beer:document.getElementById("beer").value,
-    BeerTaste:scores.BeerTaste,
-    LookOfBeer:scores.LookOfBeer,
-    LookOfBottle:scores.LookOfBottle,
-    Smell:scores.Smell,
-    AfterTaste:scores.AfterTaste,
-    Bitterness:scores.Bitterness,
-    OverallRating:scores.OverallRating,
-    WouldBuyAgain:document.getElementById("buyAgain").checked,
-    ExtraComments:document.getElementById("comments").value
-  };
+    for(const name of names){
+        if(row[name] !== undefined) return row[name];
+    }
 
-  try {
-    await fetch(SCRIPT_URL, {method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
-    alert("🍺 Rating saved!");
-    await loadLeaderboard();
-  } catch (err) {
-    console.error(err);
-    alert("Could not submit the rating. Please try again.");
-  }
+    const normalizedKeys = new Map(Object.keys(row).map(key => [
+        key.toLowerCase().replace(/[^a-z0-9]/g, ""),
+        row[key]
+    ]));
+
+    for(const name of names){
+        const key = name.toLowerCase().replace(/[^a-z0-9]/g, "");
+        if(normalizedKeys.has(key)) return normalizedKeys.get(key);
+    }
+
+    return undefined;
 }
 
-async function loadLeaderboard() {
-  try {
-    const res = await fetch(SCRIPT_URL);
-    if (!res.ok) throw new Error("Leaderboard request failed");
-    const data = await res.json();
-    if (!Array.isArray(data)) throw new Error("Unexpected leaderboard data");
-
-    renderOverallLeaderboard(data);
-    renderUserTopFive(data);
-    renderAnalytics(data);
-    renderPolarizing(data);
-    renderBuyAgain(data);
-  } catch (err) {
-    console.error(err);
-    document.getElementById("leaderboard").innerHTML = "Leaderboard unavailable.";
-  }
+function validScore(value){
+    const number = Number(value);
+    return Number.isFinite(number) && number > 0;
 }
 
-function renderOverallLeaderboard(data) {
-  const beers = {};
-  data.forEach(row => {
-    if (!isValidScore(row.OverallRating)) return;
-    beers[row.beer] ??= [];
-    beers[row.beer].push(Number(row.OverallRating));
-  });
-
-  const ranking = Object.entries(beers).map(([beer,scores]) => ({
-    beer,
-    avg:scores.reduce((a,b) => a+b, 0) / scores.length,
-    count:scores.length
-  })).sort((a,b) => b.avg-a.avg);
-
-  document.getElementById("leaderboard").innerHTML = ranking.length ? ranking.map((beer,index) => {
-    const medal = index===0 ? "🥇" : index===1 ? "🥈" : index===2 ? "🥉" : "🍺";
-    const width = beer.avg/9*100;
-    return `<div class="leaderboard-item"><div>${medal} <b>${beer.beer}</b> (${beer.avg.toFixed(2)} • ${beer.count} ratings)</div><div class="bar"><div class="fill" style="width:${width}%"></div></div></div>`;
-  }).join("") : "No ratings yet.";
+function average(values){
+    return values.length
+        ? values.reduce((sum, value) => sum + value, 0) / values.length
+        : 0;
 }
 
-function renderUserTopFive(data) {
-  const users = [...new Set(data.map(d => d.user).filter(Boolean))].sort();
-  const select = document.getElementById("userLeaderboard");
-  const previous = select.value;
-  select.innerHTML = users.map(u => `<option>${u}</option>`).join("");
-  if (users.includes(previous)) select.value = previous;
-
-  const update = () => {
-    const top = data.filter(d => d.user === select.value).filter(d => isValidScore(d.OverallRating)).sort((a,b) => Number(b.OverallRating)-Number(a.OverallRating)).slice(0,5);
-    document.getElementById("userTopFive").innerHTML = top.length ? "<ol>"+top.map(b => `<li><b>${b.beer}</b> (${Number(b.OverallRating).toFixed(2)})</li>`).join("")+"</ol>" : "No ratings from this user.";
-  };
-  select.onchange = update;
-  update();
+function standardDeviation(values){
+    if(values.length < 2) return 0;
+    const avg = average(values);
+    return Math.sqrt(values.reduce((sum, value) => sum + (value - avg) ** 2, 0) / values.length);
 }
 
-function renderAnalytics(data) {
-  const valid = data.filter(d => isValidScore(d.OverallRating));
-  if (!valid.length) { document.getElementById("analytics").innerHTML = "No ratings yet."; return; }
-  const avg = valid.reduce((sum,d) => sum+Number(d.OverallRating), 0)/valid.length;
-  const participants = new Set(valid.map(d => d.user).filter(Boolean)).size;
-  document.getElementById("analytics").innerHTML = `<p>🍺 Ratings Submitted: <b>${valid.length}</b></p><p>⭐ Overall Average: <b>${avg.toFixed(2)}</b></p><p>👥 Participants: <b>${participants}</b></p>`;
+function yes(value){
+    return value === true || ["true","yes","y","1"].includes(String(value).toLowerCase().trim());
 }
 
-function renderPolarizing(data) {
-  const beers = {};
-  data.forEach(row => {
-    if (!isValidScore(row.OverallRating)) return;
-    beers[row.beer] ??= [];
-    beers[row.beer].push(Number(row.OverallRating));
-  });
-  const ranking = Object.entries(beers).filter(([,scores]) => scores.length > 1).map(([beer,scores]) => ({beer,std:stdDev(scores)})).sort((a,b) => b.std-a.std).slice(0,5);
-  document.getElementById("polarizing").innerHTML = ranking.length ? "<ol>"+ranking.map(b => `<li><b>${b.beer}</b> (σ=${b.std.toFixed(2)})</li>`).join("")+"</ol>" : "Not enough ratings to compare.";
+function itemHtml(medal, name, rating, extra = ""){
+    const width = Math.max(0, Math.min(100, Number(rating) / 9 * 100));
+    return `
+        <div class="leaderboard-item">
+            <div>${medal} <b>${escapeHtml(name)}</b> (${Number(rating).toFixed(1)}${extra})</div>
+            <div class="bar"><div class="fill" style="width:${width}%"></div></div>
+        </div>`;
 }
 
-function renderBuyAgain(data) {
-  const beers = {};
-  data.forEach(row => {
-    beers[row.beer] ??= {yes:0,total:0};
-    beers[row.beer].total++;
-    if (row.WouldBuyAgain === true || String(row.WouldBuyAgain).toUpperCase() === "TRUE") beers[row.beer].yes++;
-  });
-  const ranking = Object.entries(beers).map(([beer,v]) => ({beer,score:v.yes/v.total*100})).sort((a,b) => b.score-a.score);
-  document.getElementById("buyAgainLeaderboard").innerHTML = ranking.length ? "<ol>"+ranking.map(b => `<li><b>${b.beer}</b> (${b.score.toFixed(0)}%)</li>`).join("")+"</ol>" : "No ratings yet.";
+function renderBeerCards(){
+    const container = document.getElementById("ratingCards");
+
+    categories.forEach(category => {
+        const card = document.createElement("div");
+        card.className = category.highlight ? "card highlight" : "card";
+        card.innerHTML = `
+            <div class="category-title">${category.title}</div>
+            <div class="score-row">
+                <div>Score</div>
+                <div class="score-value" id="${category.id}Value">5</div>
+            </div>
+            <input class="slider" type="range" min="1" max="9" step="1" value="5" id="${category.id}Slider">
+            <div class="range-label" id="${category.id}Emoji">😐</div>
+            <div class="range-description" id="${category.id}Label">Neutral</div>`;
+        container.appendChild(card);
+
+        document.getElementById(`${category.id}Slider`).addEventListener("input", event => {
+            const value = Number(event.target.value);
+            scores[category.id] = value;
+            document.getElementById(`${category.id}Value`).textContent = value;
+            document.getElementById(`${category.id}Emoji`).textContent = labels[value][0];
+            document.getElementById(`${category.id}Label`).textContent = labels[value][1];
+        });
+    });
 }
 
+async function submitRating(){
+    const payload = {
+        user: document.getElementById("user").value.trim(),
+        beer: document.getElementById("beer").value,
+        ...scores,
+        WouldBuyAgain: document.getElementById("buyAgain").checked,
+        ExtraComments: document.getElementById("comments").value.trim()
+    };
+
+    if(!payload.user){
+        const userInput = document.getElementById("user");
+        alert("Please enter your name before submitting.");
+        userInput.focus();
+        return;
+    }
+
+    try{
+        await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            body: JSON.stringify(payload)
+        });
+
+        alert("🍺 Rating saved!");
+        await loadLeaderboard();
+    }catch(error){
+        console.error(error);
+        alert("Could not save the rating. Please try again.");
+    }
+}
+
+function renderOverallLeaderboard(rows){
+    const leaderboard = document.getElementById("leaderboard");
+    const grouped = new Map();
+
+    rows.forEach(row => {
+        const beer = getField(row,["beer","Beer"]);
+        const aggregatedScore = getField(row,["avg","Average","average"]);
+        const score = aggregatedScore !== undefined
+            ? Number(aggregatedScore)
+            : Number(getField(row,["OverallRating","overallRating","overall rating"]));
+
+        if(!beer || !validScore(score)) return;
+
+        if(!grouped.has(beer)) grouped.set(beer, []);
+
+        if(aggregatedScore !== undefined){
+            grouped.set(beer, [score]);
+        }else{
+            grouped.get(beer).push(score);
+        }
+    });
+
+    const ranked = [...grouped.entries()].map(([beer, values]) => ({
+        beer,
+        avg: average(values)
+    })).sort((a,b) => b.avg - a.avg);
+
+    leaderboard.innerHTML = ranked.length
+        ? ranked.map((item,index) => itemHtml(["🥇","🥈","🥉","🍺"][index] || "🍺", item.beer, item.avg)).join("")
+        : "No ratings yet.";
+}
+
+function renderUserTopFive(rows){
+    const output = document.getElementById("userTopFive");
+    const names = ["user","User","name","Name","username","UserName","YourName","Your Name","Naam","Bruger"];
+
+    const users = [...new Set(rows
+        .map(row => getField(row,names))
+        .filter(value => value != null && String(value).trim())
+        .map(value => String(value).trim()))]
+        .sort((a,b) => a.localeCompare(b));
+
+    if(!users.length){
+        const aggregatedResponse = rows.every(row =>
+            getField(row,["beer","Beer"]) !== undefined &&
+            getField(row,["avg","Average","average"]) !== undefined
+        );
+        output.innerHTML = aggregatedResponse
+            ? "No names available: the endpoint currently returns beer averages, not individual user ratings."
+            : "No user ratings yet.";
+        return;
+    }
+
+    const medals = ["🥇","🥈","🥉","4️⃣","5️⃣"];
+
+    const userTables = users.map(user => {
+        const grouped = new Map();
+
+        rows.forEach(row => {
+            const rowUser = String(getField(row,names) || "").trim();
+            if(rowUser !== user) return;
+
+            const beer = getField(row,["beer","Beer"]);
+            const score = Number(getField(row,["OverallRating","overallRating","overall rating"]));
+            if(!beer || !validScore(score)) return;
+
+            if(!grouped.has(beer)) grouped.set(beer, []);
+            grouped.get(beer).push(score);
+        });
+
+        const topFive = [...grouped.entries()].map(([beer, values]) => ({
+            beer,
+            avg: average(values),
+            count: values.length
+        })).sort((a,b) => b.avg - a.avg || b.count - a.count).slice(0,5);
+
+        if(!topFive.length){
+            return `
+                <tr>
+                    <td><b>${escapeHtml(user)}</b></td>
+                    <td colspan="5">No Overall Rating entries</td>
+                </tr>`;
+        }
+
+        const filled = [...topFive];
+        while(filled.length < 5) filled.push(null);
+
+        return `
+            <tr>
+                <td><b>${escapeHtml(user)}</b></td>
+                ${filled.map((item,index) => item
+                    ? `<td>${medals[index]} ${escapeHtml(item.beer)}<br><span class="table-rating">${item.avg.toFixed(1)} / 9</span></td>`
+                    : `<td>—</td>`
+                ).join("")}
+            </tr>`;
+    }).join("");
+
+    output.innerHTML = `
+        <div class="user-table-wrap">
+            <table class="user-table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>1st</th>
+                        <th>2nd</th>
+                        <th>3rd</th>
+                        <th>4th</th>
+                        <th>5th</th>
+                    </tr>
+                </thead>
+                <tbody>${userTables}</tbody>
+            </table>
+        </div>`;
+}
+
+function renderAnalytics(rows){
+    const output = document.getElementById("analytics");
+    const ratings = rows.map(row =>
+        Number(getField(row,["OverallRating","overallRating","overall rating","avg","Average","average"]))
+    ).filter(validScore);
+
+    if(!ratings.length){
+        output.innerHTML = "No valid ratings available.";
+        return;
+    }
+
+    const scoresByUser = new Map();
+    rows.forEach(row => {
+        const user = getField(row,["user","User","name","Name","username","UserName","YourName","Your Name","Naam","Bruger"]);
+        const score = Number(getField(row,["OverallRating","overallRating","overall rating"]));
+        if(user && validScore(score)){
+            const key = String(user).trim();
+            if(!scoresByUser.has(key)) scoresByUser.set(key, []);
+            scoresByUser.get(key).push(score);
+        }
+    });
+
+    output.innerHTML = `
+        <div><b>Total ratings:</b> ${ratings.length}</div>
+        <div><b>Average overall score:</b> ${average(ratings).toFixed(2)} / 9</div>
+        ${scoresByUser.size ? `<div><b>Users:</b> ${scoresByUser.size}</div>` : ""}`;
+}
+
+function renderPolarizing(rows){
+    const grouped = new Map();
+
+    rows.forEach(row => {
+        const beer = getField(row,["beer","Beer"]);
+        const score = Number(getField(row,["OverallRating","overallRating","overall rating"]));
+        if(!beer || !validScore(score)) return;
+        if(!grouped.has(beer)) grouped.set(beer, []);
+        grouped.get(beer).push(score);
+    });
+
+    const ranked = [...grouped.entries()].map(([beer, values]) => ({
+        beer,
+        deviation: standardDeviation(values),
+        count: values.length
+    })).filter(item => item.count > 1)
+      .sort((a,b) => b.deviation - a.deviation)
+      .slice(0,5);
+
+    document.getElementById("polarizing").innerHTML = ranked.length
+        ? ranked.map((item,index) =>
+            `<div class="leaderboard-item"><b>${index+1}. ${escapeHtml(item.beer)}</b> — spread ${item.deviation.toFixed(2)} (${item.count} ratings)</div>`
+        ).join("")
+        : "At least two ratings per beer are needed.";
+}
+
+function renderBuyAgain(rows){
+    const counts = new Map();
+
+    rows.forEach(row => {
+        const beer = getField(row,["beer","Beer"]);
+        const wouldBuy = getField(row,["WouldBuyAgain","wouldBuyAgain","buyAgain"]);
+        if(beer && yes(wouldBuy)) counts.set(beer,(counts.get(beer) || 0) + 1);
+    });
+
+    const ranked = [...counts.entries()].sort((a,b) => b[1] - a[1]);
+    document.getElementById("buyAgainLeaderboard").innerHTML = ranked.length
+        ? ranked.map(([beer,count],index) =>
+            `<div class="leaderboard-item"><b>${index+1}. ${escapeHtml(beer)}</b> — ${count} vote${count === 1 ? "" : "s"}</div>`
+        ).join("")
+        : "No “buy again” votes yet.";
+}
+
+async function loadLeaderboard(){
+    try{
+        const response = await fetch(SCRIPT_URL, {cache:"no-store"});
+        if(!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        const data = await response.json();
+        const rows = getRows(data);
+
+        renderOverallLeaderboard(rows);
+        renderUserTopFive(rows);
+        renderAnalytics(rows);
+        renderPolarizing(rows);
+        renderBuyAgain(rows);
+    }catch(error){
+        console.error(error);
+        document.getElementById("leaderboard").innerHTML = "Leaderboard unavailable.";
+        document.getElementById("userTopFive").innerHTML = "User favorites unavailable.";
+        document.getElementById("analytics").innerHTML = "Statistics unavailable.";
+        document.getElementById("polarizing").innerHTML = "Polarizing beers unavailable.";
+        document.getElementById("buyAgainLeaderboard").innerHTML = "Buy-again ranking unavailable.";
+    }
+}
+
+renderBeerCards();
 loadLeaderboard();
 setInterval(loadLeaderboard,15000);
 </script>
+
 </body>
 </html>
